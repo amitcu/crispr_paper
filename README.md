@@ -13,6 +13,7 @@ This repository contains materials and analysis for the CRISPR research paper.
 - `figures/` - Generated figures and plots
 - `manuscript/` - Paper drafts and related documents
 - `supplements/` - Supplementary materials
+- `example_run/` - Example files for testing the pipeline (sample sheet and FASTQ files)
 
 ## Data Processing Pipeline
 
@@ -45,7 +46,28 @@ These outputs are used for downstream normalization and analysis.
 
 ## Getting Started
 
-[Add instructions for reproducing your analysis]
+### Running CRIL Analyzer
+
+The Python script `cril_analyzer.py` requires three arguments:
+
+**Usage:**
+```bash
+python cril_analyzer.py <lib_name> <sample_sheet> <data_path>
+```
+
+**Arguments:**
+- `lib_name` - Library name (must match the input FASTQ file name)
+- `sample_sheet` - Path to the sample sheet file
+- `data_path` - Full path to the data folder containing the joined FASTQ files
+
+**Example:**
+```bash
+python cril_analyzer.py my_library sample_sheet.txt /path/to/data/
+```
+
+**Test Run:**
+
+Example files for testing the pipeline are available in the `example_run/` folder. See `example_run/README.md` for usage instructions.
 
 ## Requirements
 

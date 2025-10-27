@@ -1,0 +1,5 @@
+# Example Sample Sheet for CRIL Analyzer
+# This is a template - replace with your actual sample information
+
+# Sample information format:
+# [Add your sample sheet format here]
