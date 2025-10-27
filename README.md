@@ -18,12 +18,7 @@ This repository contains materials and analysis for the CRISPR research paper.
 
 ### 1. Joining Paired-End Reads
 
-Raw paired-end sequencing FASTQ files were joined using `fastq-join` from ea-utils.
-
-**Tool:** `fastq-join` (ea-utils v1.1.2 or later)
-
-**Reference:** Erik Aronesty (2011). ea-utils: "Command-line tools for processing biological sequencing data"  
-GitHub: https://github.com/ExpressionAnalysis/ea-utils
+Raw paired-end sequencing FASTQ files were joined using `fastq-join` from [ea-utils](https://github.com/ExpressionAnalysis/ea-utils) (Aronesty, 2011).
 
 
 ### 2. Custom Amplicon-Analysis Pipeline
