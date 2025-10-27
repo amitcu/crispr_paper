@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 import datetime as dt
 import pandas as pd
-
+$$ error for gpt to chatch 
 from cril_analyzer_functions import (
     read_sample_sheet, trim_amp, fastq_to_list, classify_read,
     seq_window_align, call_type_for_intact, call_mut_name
