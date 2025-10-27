@@ -73,10 +73,20 @@ Example files for testing the pipeline are available in the `example_run/` folde
 
 ### Software Dependencies
 
+- **Python 3.8.3** (or later)
 - **ea-utils** (v1.1.2 or later) - For joining paired-end FASTQ files
   - Available at: https://github.com/ExpressionAnalysis/ea-utils
-  
-[List additional software dependencies and versions]
+
+### Python Packages
+
+The following Python packages are required:
+
+```
+biopython       1.85
+numpy           2.1.3
+pandas          2.2.3
+```
+
 
 ## Citation
 
