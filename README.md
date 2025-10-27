@@ -67,7 +67,16 @@ python cril_analyzer.py my_library sample_sheet.txt /path/to/data/
 
 **Test Run:**
 
-Example files for testing the pipeline are available in the `example_run/` folder. See `example_run/README.md` for usage instructions.
+Example files for testing the pipeline are available in the `example_run/` folder, including:
+- `CRIL_54-Exo.join.fastq.gz` - Example joined FASTQ file
+- `sample_sheet.txt` - Sample sheet with library information
+
+To run the example:
+```bash
+python scripts/cril_analyzer.py CRIL_54-Exo example_run/sample_sheet.txt example_run/
+```
+
+See `example_run/README.md` for detailed usage instructions and sample sheet format.
 
 ## Requirements
 
