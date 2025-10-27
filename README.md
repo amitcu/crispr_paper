@@ -82,9 +82,8 @@ See `example_run/README.md` for detailed usage instructions and sample sheet for
 
 ### Software Dependencies
 
-- **Python 3.8.3** (or later)
-- **ea-utils** (v1.1.2 or later) - For joining paired-end FASTQ files
-  - Available at: https://github.com/ExpressionAnalysis/ea-utils
+- **Python >=3.10** 
+- **ea-utils** 
 
 ### Python Packages
 
