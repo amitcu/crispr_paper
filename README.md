@@ -63,17 +63,17 @@ The Python script `cril_analyzer.py` requires three arguments:
 
 **Usage:**
 ```bash
-python cril_analyzer.py <lib_name> <sample_sheet> <data_path>
+python cril_analyzer.py <lib_name> <sample_sheet> <fastq>
 ```
 
 **Arguments:**
 - `lib_name` - Library name (must match the input FASTQ file name)
-- `sample_sheet` - Path to the sample sheet file
-- `data_path` - Full path to the data folder containing the joined FASTQ files
+-- `sample_sheet` - Path to the sample sheet file
+-- `fastq` - Full path to the joined FASTQ file to analyze (e.g. `my_library.join.fastq` or `my_library.join.fastq.gz`)
 
 **Example:**
 ```bash
-python cril_analyzer.py my_library sample_sheet.txt /path/to/data/
+python cril_analyzer.py my_library sample_sheet.txt /path/to/data/my_library.join.fastq.gz
 ```
 
 **Test Run:**
@@ -84,7 +84,7 @@ Example files for testing the pipeline are available in the `example_run/` folde
 
 To run the example:
 ```bash
-python scripts/cril_analyzer.py CRIL_54-Exo example_run/sample_sheet.txt example_run/
+python scripts/cril_analyzer.py CRIL_54-Exo example_run/sample_sheet.txt example_run/CRIL_54-Exo.join.fastq.gz
 ```
 
 See `example_run/README.md` for detailed usage instructions and sample sheet format.
