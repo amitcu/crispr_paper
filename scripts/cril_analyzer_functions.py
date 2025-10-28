@@ -5,22 +5,48 @@ from Bio import SeqIO, pairwise2
 from Bio.Seq import Seq
 import re
 
-REQUIRED_COLS = {"library name", "Guide sequence", "Amplicon sequence"}
+REQUIRED_COLS = {"library name", "guide sequence", "amplicon sequence"}
 
 def read_sample_sheet(fname: str) -> pd.DataFrame:
+    """Read a tab-separated sample sheet and normalize column names.
+
+    This function is case-insensitive for header names and will rename the
+    key columns to the canonical names used elsewhere in the code:
+      - 'library name' (index)
+      - 'Guide sequence'
+      - 'Amplicon sequence'
+    It returns a DataFrame indexed by the library name.
+    """
     df = pd.read_table(fname, header=0)
-    missing = REQUIRED_COLS - set(df.columns.str.lower())
+    # Build a mapping from existing names (case-insensitive) to canonical names
+    rename_map = {}
+    for c in df.columns:
+        lc = str(c).strip().lower()
+        if lc == "library name":
+            rename_map[c] = "library name"
+        elif lc == "guide sequence":
+            rename_map[c] = "Guide sequence"
+        elif lc == "amplicon sequence":
+            rename_map[c] = "Amplicon sequence"
+        else:
+            # strip whitespace for other columns
+            rename_map[c] = str(c).strip()
+    df = df.rename(columns=rename_map)
+
+    missing = REQUIRED_COLS - set([c.lower() for c in df.columns])
     assert not missing, f"Missing required columns: {missing}"
-    # Normalize column names but keep originals if already exact
+
+    # Set index using the canonical name (case-insensitive handling above)
     if "library name" in df.columns:
         df = df.set_index("library name")
-    elif "Library name" in df.columns:
-        df = df.set_index("Library name")
     else:
+        # Shouldn't happen due to the missing check, but keep defensive error
         raise AssertionError("Sample sheet must include 'library name' as a column.")
-    # Uppercase sequences and strip whitespace
+
+    # Uppercase sequences and strip whitespace for canonical columns
     for col in ("Guide sequence", "Amplicon sequence"):
-        df[col] = df[col].str.upper().str.strip()
+        if col in df.columns:
+            df[col] = df[col].astype(str).str.upper().str.strip()
     for col in df.select_dtypes(include="object").columns:
         df[col] = df[col].str.strip()
     return df
