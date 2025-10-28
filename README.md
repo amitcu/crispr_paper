@@ -44,13 +44,13 @@ The pipeline writes several result files that are used for downstream normalizat
 - `types` — type-level classification (Del / Ins for NHEJ; WT/Sub for INTACT). Counts of each type are reported here.
 - `mut_name` — final per-event mutation naming with exact base composition for indels (used for event-level summaries and normalization).
 - `table_grouped` — a grouped summary table that aggregates identical events and contains the following columns:
- - state - NA, NHEJ, INTACT, putative DSB
- - seq_window - the read sequence in the reference window
- -	count - number of reads with this exact sequence in the wt_seq window
- -	wt_seq - the reference amplicon sequence aligned to the reference window (with - representing insertions)
- -	rgen_seq - the read sequence aligned to the reference window (with - representing deletions)
- -	type - Del, Ins, WT/Sub
- -	mut_name - detailed mutation name with exact base composition (e.g., -ATC for a 3bp deletion of ATC; +GGA for a 3bp insertion of GGA)
+   - state - NA, NHEJ, INTACT, putative DSB
+   - seq_window - the read sequence in the reference window
+   -	count - number of reads with this exact sequence in the wt_seq window
+   -	wt_seq - the reference amplicon sequence aligned to the reference window (with - representing insertions)
+   -	rgen_seq - the read sequence aligned to the reference window (with - representing deletions)
+   -	type - Del, Ins, WT/Sub
+   -	mut_name - detailed mutation name with exact base composition (e.g., -ATC for a 3bp deletion of ATC; +GGA for a 3bp insertion of GGA)
 
 
 These result tables are produced alongside plots and additional summary files in `example_results/` for reference.
