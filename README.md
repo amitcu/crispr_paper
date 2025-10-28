@@ -6,25 +6,7 @@ This repository contains materials and analysis for the CRISPR research paper.
 
 [Add a brief description of your paper and research here]
 
-## Structure
 
-- `data/` - Raw and processed data files
-- `analysis/` - Analysis scripts and notebooks
-- `figures/` - Generated figures and plots
-- `manuscript/` - Paper drafts and related documents
-- `supplements/` - Supplementary materials
-- `example_run/` - Example files for testing the pipeline (sample sheet and FASTQ files)
-
-## Data Processing Pipeline
-
-### 1. Joining Paired-End Reads
-
-Raw paired-end sequencing FASTQ files were joined using `fastq-join` from [ea-utils](https://github.com/ExpressionAnalysis/ea-utils) (Aronesty, 2011).
-
-
-### 2. Custom Amplicon-Analysis Pipeline
-
-The joined files were processed using a dedicated Python script `cril_analyzer.py`
 
 **Pipeline Overview:**
 
@@ -44,7 +26,7 @@ The joined files were processed using a dedicated Python script `cril_analyzer.p
 
 These outputs are used for downstream normalization and analysis.
 
-## Getting Started
+
 
 ### Running CRIL Analyzer
 
@@ -78,12 +60,15 @@ python scripts/cril_analyzer.py CRIL_54-Exo example_run/sample_sheet.txt example
 
 See `example_run/README.md` for detailed usage instructions and sample sheet format.
 
+## Example results
+
+Example output files produced by the pipeline are provided in `example_results/`. These include summary tables (counts by mutation type), detailed mutation-event tables, and representative plots or figures to help you inspect and validate pipeline output.
+
 ## Requirements
 
 ### Software Dependencies
 
 - **Python >=3.10** 
-- **ea-utils** 
 
 ### Python Packages
 
