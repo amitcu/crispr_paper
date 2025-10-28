@@ -14,17 +14,46 @@ This repository contains materials and analysis for the CRISPR research paper.
 
 2. **Read Capture**: Using 12bp indexes from the ends of the reference window, relevant regions are extracted from the sequencing reads
 
-3. **Mutation Classification**: Pair-wise alignment between the reference and read sequences allows classification of:
-   - Wild type (WT)
-   - Insertions
-   - Deletions
-   - Substitutions
+3. **Mutation classification (multi-stage)**
+
+The pipeline performs mutation classification in two main stages, followed by a final characterization step:
+
+- Stage 1 — states:
+   - `NA` — problematic or ambiguous reads that are excluded from downstream analyses.
+   - `NHEJ` — reads containing an indel (used for downstream indel analyses).
+   - `INTACT` — reads without an indel (these reads may contain substitutions; substitutions are detected but ignored for indel counts in this pipeline).
+   - `putative DSB` — reads suspected to represent an unrepaired double-strand break; these are not used in downstream analyses.
+
+   These state assignments are summarized in the results file (states table).
+
+- Stage 2 — types:
+   - NHEJ reads are further classified by event type: `Del` or `Ins`.
+   - INTACT reads are classified as `WT/Sub`. 
+
+   Type-level summaries are written to the `types` results file.
+
+- Final characterization — `mut_name`:
+   - For each indel event the base composition determined (e.g., exact inserted sequence or deleted sequence).
+   - These per-event mutation names and counts are summarized in the `mut_name` results file and used for downstream normalization, filtering and plotting.
 
 4. **Output Generation**:
-   - Summary tables with counts for each mutation type (WT, insertion, deletion)
-   - Detailed tables with specific counts of each unique mutation event (which bases were inserted or deleted)
 
-These outputs are used for downstream normalization and analysis.
+The pipeline writes several result files that are used for downstream normalization, filtering and plotting. Key outputs include:
+
+- `states` — per-read state assignment (NA, NHEJ, INTACT, putative DSB). Summarizes which reads are used or excluded from further analysis.
+- `types` — type-level classification (Del / Ins for NHEJ; WT/Sub for INTACT). Counts of each type are reported here.
+- `mut_name` — final per-event mutation naming with exact base composition for indels (used for event-level summaries and normalization).
+- `table_grouped` — a grouped summary table that aggregates identical events and contains the following columns:
+ - state - NA, NHEJ, INTACT, putative DSB
+ - seq_window - the read sequence in the reference window
+ -	count - number of reads with this exact sequence in the wt_seq window
+ -	wt_seq - the reference amplicon sequence aligned to the reference window (with - representing insertions)
+ -	rgen_seq - the read sequence aligned to the reference window (with - representing deletions)
+ -	type - Del, Ins, WT/Sub
+ -	mut_name - detailed mutation name with exact base composition (e.g., -ATC for a 3bp deletion of ATC; +GGA for a 3bp insertion of GGA)
+
+
+These result tables are produced alongside plots and additional summary files in `example_results/` for reference.
 
 
 
