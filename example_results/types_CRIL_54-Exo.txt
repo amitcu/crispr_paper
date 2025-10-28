@@ -1,0 +1,4 @@
+type	count
+Del	23338
+Ins	1914
+WT/Sub	92558

@@ -1,0 +1,4 @@
+state	count
+NA	64
+NHEJ	25252
+intact	92558
