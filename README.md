@@ -114,4 +114,4 @@ pandas          2.2.3
 
 ## Citation
 
-Cucuy, A., Ben-Tov, D., Melamed-Bessudo, C., Honig, A., Cohen, B. A., & Levy, A. A. (2026). Features affecting Cas9-Induced Editing Efficiency and Patterns in Tomato: Evidence from a Large CRISPR Dataset. bioRxiv, 2026-01.
+Cucuy, A., Ben-Tov, D., Melamed-Bessudo, C., Honig, A., Cohen, B.A. and Levy, A.A. (2026), Features affecting Cas9-induced editing efficiency and patterns in tomato: evidence from a large CRISPR dataset. Plant J, 125: e70809. https://doi.org/10.1111/tpj.70809
